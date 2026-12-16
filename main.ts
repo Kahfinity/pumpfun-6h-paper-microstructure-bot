@@ -153,6 +153,13 @@ export type BookId =
   | 'reborn'
   | 'buySurge'
   | 'crowd30'
+  | 'crowdIgnite1'
+  | 'earlyIgnite'
+  | 'washout1'
+  | 'crowdIgnite2'
+  | 'reclaimCup'
+  | 'washout2'
+  | 'crowdIgnite3'
   | 'breadth';
 
 type ExitKind = '' | 'pgrad' | 'tp' | 'sl' | 'trail' | 'stale' | 'time';
@@ -675,6 +682,251 @@ export const DEFAULT_BOOK_CFG: Record<BookId, BookConfig> = {
     ...NEUTRAL_EXT,
   },
   // Book 14: Micro-stake breadth probe (distinct-mint diversity guardrail)
+  crowdIgnite1: {
+    posEqFrac: 0.5795,
+    realSolFrac: 0.9853,
+    maxAddRealSol: 52_000_000_000n,
+    winMaxAddRealSol: 68_000_000_000n,
+    initBurstAdds: 1,
+    maxAdds: 400,
+    addWinSlots: 290,
+    winAddWinSlots: 600,
+    minGreenAddGain: 0.009728,
+    maxAddGain: 3.5,
+    tp: 4.5,
+    sl: 0.1248,
+    trailAct: 0.75,
+    trailDrop: 0.22,
+    staleSlots: 72,
+    staleMinGain: 0.0161,
+    maxHoldSlots: 950,
+    bank1Gain: 0.55,
+    bank1Frac: 0.33,
+    bank2Gain: 1.464,
+    bank2Frac: 0.33,
+    bank3Gain: 3.0,
+    bank3Frac: 0,
+    repeatSkimGain: 0.75,
+    repeatSkimFrac: 0.5,
+    repeatSkimCd: 18,
+    sellImpactBps: 102,
+    defSellImpactBps: 132,
+    pgradSellImpactBps: 191,
+    winBoostGain: 0.2,
+    winPoolMult: 2.152,
+    preGradExitRSol: 75_235_901_000n,
+    ...NEUTRAL_EXT,
+  },
+  earlyIgnite: {
+    posEqFrac: 0.6238,
+    realSolFrac: 2.285,
+    maxAddRealSol: 61_369_494_720n,
+    winMaxAddRealSol: 72_000_000_000n,
+    initBurstAdds: 5,
+    maxAdds: 500,
+    addWinSlots: 420,
+    winAddWinSlots: 800,
+    minGreenAddGain: -0.18,
+    maxAddGain: 4.5,
+    tp: 5.5,
+    sl: 0.1799,
+    trailAct: 1.2,
+    trailDrop: 0.2,
+    staleSlots: 141,
+    staleMinGain: 0.02,
+    maxHoldSlots: 1300,
+    bank1Gain: 0.7,
+    bank1Frac: 0.25,
+    bank2Gain: 1.8,
+    bank2Frac: 0.33,
+    bank3Gain: 3.0,
+    bank3Frac: 0,
+    repeatSkimGain: 99,
+    repeatSkimFrac: 0,
+    repeatSkimCd: 20,
+    sellImpactBps: 120,
+    defSellImpactBps: 49,
+    pgradSellImpactBps: 199,
+    winBoostGain: 0.1918,
+    winPoolMult: 3.0,
+    preGradExitRSol: 79_000_000_000n,
+    ...NEUTRAL_EXT,
+  },
+  washout1: {
+    posEqFrac: 0.5714,
+    realSolFrac: 1.104,
+    maxAddRealSol: 52_000_000_000n,
+    winMaxAddRealSol: 80_000_000_000n,
+    initBurstAdds: 1,
+    maxAdds: 400,
+    addWinSlots: 80,
+    winAddWinSlots: 600,
+    minGreenAddGain: -0.002759,
+    maxAddGain: 2.96,
+    tp: 4.5,
+    sl: 0.1793,
+    trailAct: 1.451,
+    trailDrop: 0.22,
+    staleSlots: 86,
+    staleMinGain: 0.0773,
+    maxHoldSlots: 753,
+    bank1Gain: 0.55,
+    bank1Frac: 0.5,
+    bank2Gain: 0.85,
+    bank2Frac: 0.33,
+    bank3Gain: 3.0,
+    bank3Frac: 0,
+    repeatSkimGain: 0.75,
+    repeatSkimFrac: 0.25,
+    repeatSkimCd: 18,
+    sellImpactBps: 145,
+    defSellImpactBps: 78,
+    pgradSellImpactBps: 190,
+    winBoostGain: 0.2,
+    winPoolMult: 4.237,
+    preGradExitRSol: 78_500_000_000n,
+    ...NEUTRAL_EXT,
+  },
+  crowdIgnite2: {
+    posEqFrac: 0.4701,
+    realSolFrac: 0.7235,
+    maxAddRealSol: 53_081_594_800n,
+    winMaxAddRealSol: 68_000_000_000n,
+    initBurstAdds: 1,
+    maxAdds: 400,
+    addWinSlots: 338,
+    winAddWinSlots: 615,
+    minGreenAddGain: -0.1217,
+    maxAddGain: 3.5,
+    tp: 4.5,
+    sl: 0.1359,
+    trailAct: 0.75,
+    trailDrop: 0.22,
+    staleSlots: 137,
+    staleMinGain: 0.03,
+    maxHoldSlots: 240,
+    bank1Gain: 0.3267,
+    bank1Frac: 0.5,
+    bank2Gain: 1.464,
+    bank2Frac: 0.33,
+    bank3Gain: 3.0,
+    bank3Frac: 0,
+    repeatSkimGain: 0.75,
+    repeatSkimFrac: 0,
+    repeatSkimCd: 18,
+    sellImpactBps: 145,
+    defSellImpactBps: 40,
+    pgradSellImpactBps: 190,
+    winBoostGain: 0.1726,
+    winPoolMult: 2.152,
+    preGradExitRSol: 75_235_901_000n,
+    ...NEUTRAL_EXT,
+  },
+  reclaimCup: {
+    posEqFrac: 0.7878,
+    realSolFrac: 1.566,
+    maxAddRealSol: 58_000_000_000n,
+    winMaxAddRealSol: 70_000_000_000n,
+    initBurstAdds: 3,
+    maxAdds: 500,
+    addWinSlots: 380,
+    winAddWinSlots: 750,
+    minGreenAddGain: -0.02,
+    maxAddGain: 4.0,
+    tp: 2.841,
+    sl: 0.07,
+    trailAct: 0.95,
+    trailDrop: 0.22,
+    staleSlots: 137,
+    staleMinGain: 0.04236,
+    maxHoldSlots: 1100,
+    bank1Gain: 0.65,
+    bank1Frac: 0,
+    bank2Gain: 1.6,
+    bank2Frac: 0.33,
+    bank3Gain: 3.0,
+    bank3Frac: 0,
+    repeatSkimGain: 0.85,
+    repeatSkimFrac: 0.25,
+    repeatSkimCd: 20,
+    sellImpactBps: 135,
+    defSellImpactBps: 68,
+    pgradSellImpactBps: 185,
+    winBoostGain: 0.2401,
+    winPoolMult: 2.8,
+    preGradExitRSol: 79_000_000_000n,
+    ...NEUTRAL_EXT,
+  },
+  washout2: {
+    posEqFrac: 0.4218,
+    realSolFrac: 0.7542,
+    maxAddRealSol: 52_000_000_000n,
+    winMaxAddRealSol: 68_000_000_000n,
+    initBurstAdds: 1,
+    maxAdds: 400,
+    addWinSlots: 320,
+    winAddWinSlots: 600,
+    minGreenAddGain: 0.01,
+    maxAddGain: 3.5,
+    tp: 4.5,
+    sl: 0.2361,
+    trailAct: 0.75,
+    trailDrop: 0.22,
+    staleSlots: 110,
+    staleMinGain: 0.03,
+    maxHoldSlots: 950,
+    bank1Gain: 0.55,
+    bank1Frac: 0.33,
+    bank2Gain: 1.5,
+    bank2Frac: 0.33,
+    bank3Gain: 3.0,
+    bank3Frac: 0,
+    repeatSkimGain: 0.75,
+    repeatSkimFrac: 0.25,
+    repeatSkimCd: 18,
+    sellImpactBps: 145,
+    defSellImpactBps: 75,
+    pgradSellImpactBps: 190,
+    winBoostGain: 0.2,
+    winPoolMult: 2.5,
+    preGradExitRSol: 78_500_000_000n,
+    ...NEUTRAL_EXT,
+  },
+  crowdIgnite3: {
+    posEqFrac: 0.4483,
+    realSolFrac: 1.221,
+    maxAddRealSol: 53_369_494_720n,
+    winMaxAddRealSol: 65_034_550_400n,
+    initBurstAdds: 1,
+    maxAdds: 400,
+    addWinSlots: 320,
+    winAddWinSlots: 600,
+    minGreenAddGain: 0.03353,
+    maxAddGain: 3.5,
+    tp: 4.5,
+    sl: 0.1259,
+    trailAct: 0.75,
+    trailDrop: 0.2304,
+    staleSlots: 119,
+    staleMinGain: 0.03,
+    maxHoldSlots: 950,
+    bank1Gain: 0.55,
+    bank1Frac: 0.33,
+    bank2Gain: 1.215,
+    bank2Frac: 0.33,
+    bank3Gain: 3.0,
+    bank3Frac: 0,
+    repeatSkimGain: 0.75,
+    repeatSkimFrac: 0.25,
+    repeatSkimCd: 22,
+    sellImpactBps: 170,
+    defSellImpactBps: 60,
+    pgradSellImpactBps: 190,
+    winBoostGain: 0.1718,
+    winPoolMult: 2.794,
+    preGradExitRSol: 78_500_000_000n,
+    ...NEUTRAL_EXT,
+  },
   breadth: {
     posEqFrac: 0.01,
     realSolFrac: 0.05,
@@ -928,7 +1180,156 @@ export const DEFAULT_CFG = {
   crowd30CooldownSlots: 618,
   crowd30ReservedSlots: 3,
 
-  // Book 14: breadth
+  // Book 14: crowdIgnite1 (Early Organic Low-CreatorPeak Crowd Ignition)
+  crowdIgnite1Enabled: 1,
+  crowdIgnite1MinAgeSlots: 0,
+  crowdIgnite1MaxAgeSlots: 15,
+  crowdIgnite1MinRSol: 11_019_552_575n,
+  crowdIgnite1MaxRSol: 18_938_271_600n,
+  crowdIgnite1MaxCreatorShare: 0.03366,
+  crowdIgnite1MaxCreatorPeak: 0.05252,
+  crowdIgnite1MaxTop1Share: 0.3833,
+  crowdIgnite1MaxTop3Share: 0.88,
+  crowdIgnite1MaxHhi: 0.6124,
+  crowdIgnite1MinActiveHolders: 4,
+  crowdIgnite1MinHPerSol: 0.3592,
+  crowdIgnite1DdMax: 0.04157,
+  crowdIgnite1MinBounce15: 1.628,
+  crowdIgnite1MinOrgBuyers10: 4,
+  crowdIgnite1MinNet10: 12.83,
+  crowdIgnite1MinBuyRatio10: 0.9495,
+  crowdIgnite1MinBsRatio10: 4.695,
+  crowdIgnite1CooldownSlots: 58,
+  crowdIgnite1ReservedSlots: 2,
+
+  // Book 15: earlyIgnite (Early-Mid Low-Reserve Volume Ignition)
+  earlyIgniteEnabled: 1,
+  earlyIgniteMinAgeSlots: 35,
+  earlyIgniteMaxAgeSlots: 67,
+  earlyIgniteMinRSol: 5_306_479_005n,
+  earlyIgniteMaxRSol: 43_845_963_648n,
+  earlyIgniteMaxSniperShare: 0.2895,
+  earlyIgniteMaxCreatorShare: 0.01218,
+  earlyIgniteMaxTop1Share: 0.2531,
+  earlyIgniteMaxTop3Share: 0.5163,
+  earlyIgniteMinActiveHolders: 16,
+  earlyIgniteMinHPerSol: 0.9222,
+  earlyIgniteMinBuyers: 20,
+  earlyIgniteDdMax: 0.06801,
+  earlyIgniteMinBounce15: 0.05,
+  earlyIgniteMinOrgBuyers10: 6,
+  earlyIgniteMinNet10: 9.314,
+  earlyIgniteMinBuyRatio10: 0.8218,
+  earlyIgniteCooldownSlots: 180,
+  earlyIgniteReservedSlots: 2,
+
+  // Book 16: washout1 (High-Turnover Sniper Washout Reversal)
+  washout1Enabled: 1,
+  washout1MinAgeSlots: 15,
+  washout1MaxAgeSlots: 79,
+  washout1MinRSol: 10_289_688_257n,
+  washout1MaxRSol: 17_652_320_988n,
+  washout1MaxSniperShare: 0.6144,
+  washout1MaxCreatorShare: 0.118,
+  washout1MaxTop1Share: 0.1673,
+  washout1MaxTop3Share: 0.5212,
+  washout1MaxHhi: 0.6124,
+  washout1MinActiveHolders: 17,
+  washout1DdMin: 0.04939,
+  washout1DdMax: 0.1115,
+  washout1MinBounce15: 0.4989,
+  washout1MinOrgBuyers10: 12,
+  washout1MinNet10: 3.339,
+  washout1MinUob30: 6,
+  washout1MinTurnover30: 1.363,
+  washout1CooldownSlots: 122,
+  washout1ReservedSlots: 2,
+
+  // Book 17: crowdIgnite2 (Creator-Exited Early Crowd Density Breakout)
+  crowdIgnite2Enabled: 1,
+  crowdIgnite2MinAgeSlots: 3,
+  crowdIgnite2MaxAgeSlots: 23,
+  crowdIgnite2MinRSol: 7_470_104_179n,
+  crowdIgnite2MaxRSol: 54_323_273_877n,
+  crowdIgnite2MaxCreatorShare: 0.004,
+  crowdIgnite2MaxCreatorPeak: 0.8291,
+  crowdIgnite2MaxTop1Share: 0.4215,
+  crowdIgnite2MaxTop3Share: 0.7266,
+  crowdIgnite2MinActiveHolders: 4,
+  crowdIgnite2MinHPerSol: 0.9965,
+  crowdIgnite2DdMax: 0.03223,
+  crowdIgnite2MinBounce15: 1.529,
+  crowdIgnite2MinOrgBuyers10: 8,
+  crowdIgnite2MinNet10: 6.053,
+  crowdIgnite2MinBuyRatio10: 0.9369,
+  crowdIgnite2MinBsRatio10: 3.422,
+  crowdIgnite2CooldownSlots: 46,
+  crowdIgnite2ReservedSlots: 1,
+
+  // Book 18: reclaimCup (Mid-Age Cup-and-Handle ATH Reclaim)
+  reclaimCupEnabled: 1,
+  reclaimCupMinAgeSlots: 353,
+  reclaimCupMaxAgeSlots: 605,
+  reclaimCupMinRSol: 9_093_099_012n,
+  reclaimCupMaxRSol: 20_149_489_377n,
+  reclaimCupMaxSniperShare: 0.6385,
+  reclaimCupMaxCreatorShare: 0.45,
+  reclaimCupMaxTop1Share: 0.4425,
+  reclaimCupMaxTop3Share: 0.8514,
+  reclaimCupMaxHhi: 0.303,
+  reclaimCupMinActiveHolders: 11,
+  reclaimCupMinMaxDdEver: 0.005237,
+  reclaimCupDdMax: 0.1055,
+  reclaimCupMinBounce15: 0.1809,
+  reclaimCupMinOrgBuyers10: 1,
+  reclaimCupMinNet10: 0.1,
+  reclaimCupMinTurnover30: 0.1794,
+  reclaimCupCooldownSlots: 148,
+  reclaimCupReservedSlots: 3,
+
+  // Book 19: washout2 (High-Density Low-Reserve Sniper Washout)
+  washout2Enabled: 1,
+  washout2MinAgeSlots: 22,
+  washout2MaxAgeSlots: 51,
+  washout2MinRSol: 7_446_787_596n,
+  washout2MaxRSol: 14_008_599_156n,
+  washout2MaxSniperShare: 0.8211,
+  washout2MaxCreatorShare: 0.1934,
+  washout2MaxTop1Share: 0.2337,
+  washout2MaxTop3Share: 0.5802,
+  washout2MinActiveHolders: 11,
+  washout2MinHPerSol: 1.618,
+  washout2DdMin: 0.06176,
+  washout2DdMax: 0.1088,
+  washout2MinBounce15: 0.2494,
+  washout2MinOrgBuyers10: 6,
+  washout2MinNet10: 0.7144,
+  washout2MinUob30: 15,
+  washout2MinTurnover30: 2.026,
+  washout2CooldownSlots: 164,
+  washout2ReservedSlots: 3,
+
+  // Book 20: crowdIgnite3 (Ultra-Early High-Bounce Low-HHI Ignition)
+  crowdIgnite3Enabled: 1,
+  crowdIgnite3MinAgeSlots: 0,
+  crowdIgnite3MaxAgeSlots: 19,
+  crowdIgnite3MinRSol: 7_585_668_507n,
+  crowdIgnite3MaxRSol: 14_676_050_998n,
+  crowdIgnite3MaxCreatorShare: 0.05245,
+  crowdIgnite3MaxTop1Share: 0.3546,
+  crowdIgnite3MaxTop3Share: 0.88,
+  crowdIgnite3MaxHhi: 0.2622,
+  crowdIgnite3MinActiveHolders: 5,
+  crowdIgnite3DdMax: 0.1322,
+  crowdIgnite3MinBounce15: 11.64,
+  crowdIgnite3MinOrgBuyers10: 4,
+  crowdIgnite3MinNet10: 6.735,
+  crowdIgnite3MinBuyRatio10: 0.7263,
+  crowdIgnite3MinBsRatio10: 5.264,
+  crowdIgnite3CooldownSlots: 328,
+  crowdIgnite3ReservedSlots: 3,
+
+  // Book 21: breadth
   breadthMinPeakSol: 5n * LAMPORTS_PER_SOL,
   breadthMaxPeakSol: 22n * LAMPORTS_PER_SOL,
   breadthMinCurSol: 2_200_000_000n,
@@ -987,6 +1388,8 @@ interface TokenState {
   athPrice: number;
   athSlot: number;
   athRealSol: bigint;
+  maxDdEver: number;
+  creatorPeakShare: number;
   markRealSol: bigint;
   markRealTok: bigint;
   markVirtSol: bigint;
@@ -1047,6 +1450,13 @@ function emptyCd(): Record<BookId, number> {
     reborn: -999_999,
     buySurge: -999_999,
     crowd30: -999_999,
+    crowdIgnite1: -999_999,
+    earlyIgnite: -999_999,
+    washout1: -999_999,
+    crowdIgnite2: -999_999,
+    reclaimCup: -999_999,
+    washout2: -999_999,
+    crowdIgnite3: -999_999,
     breadth: -999_999,
   };
 }
@@ -1082,7 +1492,8 @@ export function createBot(overrides: BotOverrides = {}) {
   const activePos = new Map<string, ActivePositionMeta>();
   const inflight = new Map<string, InFlightOrder>();
   const walletHistory = new Map<string, Set<string>>();
-  const need30 = CFG.crowd30Enabled > 0;
+  const need30 =
+    CFG.crowd30Enabled > 0 || CFG.washout1Enabled > 0 || CFG.reclaimCupEnabled > 0 || CFG.washout2Enabled > 0;
 
   function nextId(tag: string): string {
     seqCounter += 1;
@@ -1105,6 +1516,8 @@ export function createBot(overrides: BotOverrides = {}) {
         athPrice: 0,
         athSlot: slot,
         athRealSol: 0n,
+        maxDdEver: 0,
+        creatorPeakShare: 0,
         markRealSol: 0n,
         markRealTok: 0n,
         markVirtSol: 0n,
@@ -1136,6 +1549,8 @@ export function createBot(overrides: BotOverrides = {}) {
     let top2 = 0n;
     let top3 = 0n;
     let activeCount = 0;
+    let hhiSum = 0;
+    const circF = Number(t.circulatingTok) || 1;
     const creatorRec = t.creator ? t.holders.get(t.creator) : undefined;
     const creatorTok = creatorRec ? creatorRec.tok : 0n;
 
@@ -1143,6 +1558,8 @@ export function createBot(overrides: BotOverrides = {}) {
       const bal = h.tok;
       if (bal <= CFG.minHolderDustTok) continue;
       activeCount += 1;
+      const shF = Number(bal) / circF;
+      hhiSum += shF * shF;
       if (h.earlySniper) sniperTok += bal;
       if (bal > top1) {
         top3 = top2;
@@ -1168,7 +1585,7 @@ export function createBot(overrides: BotOverrides = {}) {
       activeCount >= 20;
     const cleanSupply = (sniperShare < CFG.maxSniperShare || decentralizedLaunch) && creatorShare < CFG.maxCreatorShare;
 
-    return { sniperShare, creatorShare, top1Share, top3Share, activeCount, cleanSupply, decentralizedLaunch };
+    return { sniperShare, creatorShare, top1Share, top3Share, activeCount, hhi: hhiSum, cleanSupply, decentralizedLaunch };
   }
 
   function onBatch(batch: BatchPacket): OutOrder[] {
@@ -1246,6 +1663,10 @@ export function createBot(overrides: BotOverrides = {}) {
           t.athSlot = ev.slot;
         }
         if (t.chainRealSol > t.athRealSol) t.athRealSol = t.chainRealSol;
+        if (t.athPrice > 0) {
+          const dNow = (t.athPrice - t.chainPrice) / t.athPrice;
+          if (dNow > t.maxDdEver) t.maxDdEver = dNow;
+        }
 
         let holder = t.holders.get(ev.user);
         if (ev.is_buy) {
@@ -1270,6 +1691,13 @@ export function createBot(overrides: BotOverrides = {}) {
             if (holder.tok <= CFG.minHolderDustTok) t.holders.delete(ev.user);
           }
           batchNetFlow.set(ev.mint, (batchNetFlow.get(ev.mint) ?? 0) - solNum);
+        }
+        if (t.circulatingTok > 0n && t.creator) {
+          const crRec = t.holders.get(t.creator);
+          if (crRec) {
+            const crSh = Number(crRec.tok) / Number(t.circulatingTok);
+            if (crSh > t.creatorPeakShare) t.creatorPeakShare = crSh;
+          }
         }
 
         const tick: RecentTick = {
@@ -1570,7 +1998,7 @@ export function createBot(overrides: BotOverrides = {}) {
           }
         }
 
-        const { sniperShare, creatorShare, top1Share, top3Share, activeCount, cleanSupply, decentralizedLaunch } =
+        const { sniperShare, creatorShare, top1Share, top3Share, activeCount, hhi, cleanSupply, decentralizedLaunch } =
           computeSupply(t);
 
         let book: BookId | '' = '';
@@ -1896,7 +2324,251 @@ export function createBot(overrides: BotOverrides = {}) {
           }
         }
 
-        // Book 14: breadth (distinct-mint diversity guardrail)
+        // Books 14-20: Grand Mosaic orthogonal low-reserve ignition, washout & cup-reclaim books
+        if (!book && netFlow > 0) {
+          const hPerSol = curRSol > 0 ? activeCount / curRSol : 0;
+          let win10Ready = false;
+          let buyRatio10 = 0;
+          let bsRatio10 = 0;
+          let win30Ready = false;
+          let u30Size = 0;
+          let turnover30 = 0;
+
+          const ensureW10 = () => {
+            if (win10Ready) return;
+            win10Ready = true;
+            const db10 = new Set<string>();
+            const ds10 = new Set<string>();
+            let b10 = 0;
+            let s10 = 0;
+            for (let i = t.h10; i < t.win10.length; i++) {
+              const x = t.win10[i];
+              if (x.isBuy) {
+                b10 += x.sol;
+                db10.add(x.user);
+              } else {
+                s10 += x.sol;
+                ds10.add(x.user);
+              }
+            }
+            buyRatio10 = b10 / (b10 + s10 + 0.01);
+            bsRatio10 = db10.size / (ds10.size + 1);
+          };
+
+          const ensureW30 = () => {
+            if (win30Ready) return;
+            win30Ready = true;
+            const u30 = new Set<string>();
+            let b30 = 0;
+            let s30 = 0;
+            for (let i = t.h30; i < t.win30.length; i++) {
+              const x = t.win30[i];
+              if (x.isBuy) {
+                b30 += x.sol;
+                if (x.priorMints <= CFG.maxWalletPriorMints) u30.add(x.user);
+              } else {
+                s30 += x.sol;
+              }
+            }
+            u30Size = u30.size;
+            turnover30 = curRSol > 0 ? (b30 + s30) / curRSol : 0;
+          };
+
+          // Book 14: crowdIgnite1
+          if (
+            !book &&
+            CFG.crowdIgnite1Enabled > 0 &&
+            slot - t.lastBookSlot.crowdIgnite1 >= CFG.crowdIgnite1CooldownSlots &&
+            age >= CFG.crowdIgnite1MinAgeSlots &&
+            age <= CFG.crowdIgnite1MaxAgeSlots &&
+            t.chainRealSol >= CFG.crowdIgnite1MinRSol &&
+            t.chainRealSol <= CFG.crowdIgnite1MaxRSol &&
+            creatorShare < CFG.crowdIgnite1MaxCreatorShare &&
+            t.creatorPeakShare < CFG.crowdIgnite1MaxCreatorPeak &&
+            top1Share < CFG.crowdIgnite1MaxTop1Share &&
+            top3Share < CFG.crowdIgnite1MaxTop3Share &&
+            hhi < CFG.crowdIgnite1MaxHhi &&
+            activeCount >= CFG.crowdIgnite1MinActiveHolders &&
+            hPerSol >= CFG.crowdIgnite1MinHPerSol &&
+            orgBuyers10.size >= CFG.crowdIgnite1MinOrgBuyers10 &&
+            net10 >= CFG.crowdIgnite1MinNet10 &&
+            dd <= CFG.crowdIgnite1DdMax &&
+            bounce15 >= CFG.crowdIgnite1MinBounce15
+          ) {
+            ensureW10();
+            if (bsRatio10 >= CFG.crowdIgnite1MinBsRatio10 && buyRatio10 >= CFG.crowdIgnite1MinBuyRatio10) {
+              book = 'crowdIgnite1';
+              prio = 8;
+            }
+          }
+
+          // Book 15: earlyIgnite
+          if (
+            !book &&
+            CFG.earlyIgniteEnabled > 0 &&
+            slot - t.lastBookSlot.earlyIgnite >= CFG.earlyIgniteCooldownSlots &&
+            age >= CFG.earlyIgniteMinAgeSlots &&
+            age <= CFG.earlyIgniteMaxAgeSlots &&
+            t.chainRealSol >= CFG.earlyIgniteMinRSol &&
+            t.chainRealSol <= CFG.earlyIgniteMaxRSol &&
+            sniperShare < CFG.earlyIgniteMaxSniperShare &&
+            creatorShare < CFG.earlyIgniteMaxCreatorShare &&
+            top1Share < CFG.earlyIgniteMaxTop1Share &&
+            top3Share < CFG.earlyIgniteMaxTop3Share &&
+            activeCount >= CFG.earlyIgniteMinActiveHolders &&
+            hPerSol >= CFG.earlyIgniteMinHPerSol &&
+            t.distinctBuyers.size >= CFG.earlyIgniteMinBuyers &&
+            orgBuyers10.size >= CFG.earlyIgniteMinOrgBuyers10 &&
+            net10 >= CFG.earlyIgniteMinNet10 &&
+            dd <= CFG.earlyIgniteDdMax &&
+            bounce15 >= CFG.earlyIgniteMinBounce15
+          ) {
+            ensureW10();
+            if (buyRatio10 >= CFG.earlyIgniteMinBuyRatio10) {
+              book = 'earlyIgnite';
+              prio = 8;
+            }
+          }
+
+          // Book 16: washout1
+          if (
+            !book &&
+            CFG.washout1Enabled > 0 &&
+            slot - t.lastBookSlot.washout1 >= CFG.washout1CooldownSlots &&
+            age >= CFG.washout1MinAgeSlots &&
+            age <= CFG.washout1MaxAgeSlots &&
+            t.chainRealSol >= CFG.washout1MinRSol &&
+            t.chainRealSol <= CFG.washout1MaxRSol &&
+            (sniperShare < CFG.washout1MaxSniperShare || decentralizedLaunch) &&
+            creatorShare < CFG.washout1MaxCreatorShare &&
+            top1Share < CFG.washout1MaxTop1Share &&
+            top3Share < CFG.washout1MaxTop3Share &&
+            hhi < CFG.washout1MaxHhi &&
+            activeCount >= CFG.washout1MinActiveHolders &&
+            orgBuyers10.size >= CFG.washout1MinOrgBuyers10 &&
+            net10 >= CFG.washout1MinNet10 &&
+            dd >= CFG.washout1DdMin &&
+            dd <= CFG.washout1DdMax &&
+            bounce15 >= CFG.washout1MinBounce15
+          ) {
+            ensureW30();
+            if (u30Size >= CFG.washout1MinUob30 && turnover30 >= CFG.washout1MinTurnover30) {
+              book = 'washout1';
+              prio = 1;
+            }
+          }
+
+          // Book 17: crowdIgnite2
+          if (
+            !book &&
+            CFG.crowdIgnite2Enabled > 0 &&
+            slot - t.lastBookSlot.crowdIgnite2 >= CFG.crowdIgnite2CooldownSlots &&
+            age >= CFG.crowdIgnite2MinAgeSlots &&
+            age <= CFG.crowdIgnite2MaxAgeSlots &&
+            t.chainRealSol >= CFG.crowdIgnite2MinRSol &&
+            t.chainRealSol <= CFG.crowdIgnite2MaxRSol &&
+            creatorShare < CFG.crowdIgnite2MaxCreatorShare &&
+            t.creatorPeakShare < CFG.crowdIgnite2MaxCreatorPeak &&
+            top1Share < CFG.crowdIgnite2MaxTop1Share &&
+            top3Share < CFG.crowdIgnite2MaxTop3Share &&
+            activeCount >= CFG.crowdIgnite2MinActiveHolders &&
+            hPerSol >= CFG.crowdIgnite2MinHPerSol &&
+            orgBuyers10.size >= CFG.crowdIgnite2MinOrgBuyers10 &&
+            net10 >= CFG.crowdIgnite2MinNet10 &&
+            dd <= CFG.crowdIgnite2DdMax &&
+            bounce15 >= CFG.crowdIgnite2MinBounce15
+          ) {
+            ensureW10();
+            if (bsRatio10 >= CFG.crowdIgnite2MinBsRatio10 && buyRatio10 >= CFG.crowdIgnite2MinBuyRatio10) {
+              book = 'crowdIgnite2';
+              prio = 4;
+            }
+          }
+
+          // Book 18: reclaimCup
+          if (
+            !book &&
+            CFG.reclaimCupEnabled > 0 &&
+            slot - t.lastBookSlot.reclaimCup >= CFG.reclaimCupCooldownSlots &&
+            age >= CFG.reclaimCupMinAgeSlots &&
+            age <= CFG.reclaimCupMaxAgeSlots &&
+            t.chainRealSol >= CFG.reclaimCupMinRSol &&
+            t.chainRealSol <= CFG.reclaimCupMaxRSol &&
+            (sniperShare < CFG.reclaimCupMaxSniperShare || decentralizedLaunch) &&
+            creatorShare < CFG.reclaimCupMaxCreatorShare &&
+            top1Share < CFG.reclaimCupMaxTop1Share &&
+            top3Share < CFG.reclaimCupMaxTop3Share &&
+            hhi < CFG.reclaimCupMaxHhi &&
+            activeCount >= CFG.reclaimCupMinActiveHolders &&
+            orgBuyers10.size >= CFG.reclaimCupMinOrgBuyers10 &&
+            net10 >= CFG.reclaimCupMinNet10 &&
+            t.maxDdEver >= CFG.reclaimCupMinMaxDdEver &&
+            dd <= CFG.reclaimCupDdMax &&
+            bounce15 >= CFG.reclaimCupMinBounce15
+          ) {
+            ensureW30();
+            if (turnover30 >= CFG.reclaimCupMinTurnover30) {
+              book = 'reclaimCup';
+              prio = 4;
+            }
+          }
+
+          // Book 19: washout2
+          if (
+            !book &&
+            CFG.washout2Enabled > 0 &&
+            slot - t.lastBookSlot.washout2 >= CFG.washout2CooldownSlots &&
+            age >= CFG.washout2MinAgeSlots &&
+            age <= CFG.washout2MaxAgeSlots &&
+            t.chainRealSol >= CFG.washout2MinRSol &&
+            t.chainRealSol <= CFG.washout2MaxRSol &&
+            sniperShare < CFG.washout2MaxSniperShare &&
+            creatorShare < CFG.washout2MaxCreatorShare &&
+            top1Share < CFG.washout2MaxTop1Share &&
+            top3Share < CFG.washout2MaxTop3Share &&
+            activeCount >= CFG.washout2MinActiveHolders &&
+            hPerSol >= CFG.washout2MinHPerSol &&
+            orgBuyers10.size >= CFG.washout2MinOrgBuyers10 &&
+            net10 >= CFG.washout2MinNet10 &&
+            dd >= CFG.washout2DdMin &&
+            dd <= CFG.washout2DdMax &&
+            bounce15 >= CFG.washout2MinBounce15
+          ) {
+            ensureW30();
+            if (u30Size >= CFG.washout2MinUob30 && turnover30 >= CFG.washout2MinTurnover30) {
+              book = 'washout2';
+              prio = 6;
+            }
+          }
+
+          // Book 20: crowdIgnite3
+          if (
+            !book &&
+            CFG.crowdIgnite3Enabled > 0 &&
+            slot - t.lastBookSlot.crowdIgnite3 >= CFG.crowdIgnite3CooldownSlots &&
+            age >= CFG.crowdIgnite3MinAgeSlots &&
+            age <= CFG.crowdIgnite3MaxAgeSlots &&
+            t.chainRealSol >= CFG.crowdIgnite3MinRSol &&
+            t.chainRealSol <= CFG.crowdIgnite3MaxRSol &&
+            creatorShare < CFG.crowdIgnite3MaxCreatorShare &&
+            top1Share < CFG.crowdIgnite3MaxTop1Share &&
+            top3Share < CFG.crowdIgnite3MaxTop3Share &&
+            hhi < CFG.crowdIgnite3MaxHhi &&
+            activeCount >= CFG.crowdIgnite3MinActiveHolders &&
+            orgBuyers10.size >= CFG.crowdIgnite3MinOrgBuyers10 &&
+            net10 >= CFG.crowdIgnite3MinNet10 &&
+            dd <= CFG.crowdIgnite3DdMax &&
+            bounce15 >= CFG.crowdIgnite3MinBounce15
+          ) {
+            ensureW10();
+            if (bsRatio10 >= CFG.crowdIgnite3MinBsRatio10 && buyRatio10 >= CFG.crowdIgnite3MinBuyRatio10) {
+              book = 'crowdIgnite3';
+              prio = 8;
+            }
+          }
+        }
+
+        // Book 21: breadth (distinct-mint diversity guardrail)
         if (
           !book &&
           !t.breadthDone &&
@@ -1947,6 +2619,13 @@ export function createBot(overrides: BotOverrides = {}) {
         reborn: CFG.rebornReservedSlots,
         buySurge: CFG.buySurgeReservedSlots,
         crowd30: CFG.crowd30ReservedSlots,
+        crowdIgnite1: CFG.crowdIgnite1ReservedSlots,
+        earlyIgnite: CFG.earlyIgniteReservedSlots,
+        washout1: CFG.washout1ReservedSlots,
+        crowdIgnite2: CFG.crowdIgnite2ReservedSlots,
+        reclaimCup: CFG.reclaimCupReservedSlots,
+        washout2: CFG.washout2ReservedSlots,
+        crowdIgnite3: CFG.crowdIgnite3ReservedSlots,
       };
 
       for (const cand of candidates) {
